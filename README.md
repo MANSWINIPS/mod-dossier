@@ -38,6 +38,26 @@ One tap from a post or comment menu (mods-only) opens a **dossier post** showing
 
 All entry points are gated to `forUserType: moderator` so regular subscribers never see them.
 
+## Auditable by design
+
+Each investigation creates a **dedicated dossier post** in the subreddit. That's not a quirk of Devvit's webview model — it's a deliberate feature:
+
+- **Auditable** – the mod team can see who investigated whom, and when.
+- **Shareable** – mods can permalink a specific dossier in modmail or Discord (`reddit.com/r/<sub>/comments/<id>`) instead of describing context in prose.
+- **Durable** – mod notes are keyed by `(subreddit, username)`, so they persist even if the original comment or post is deleted.
+
+## How it gets used in production
+
+`r/ModDossierTest_NI` is only the developer sandbox. The real deployment model is:
+
+1. The app is published to the Devvit App Directory.
+2. A moderator of any subreddit (e.g. r/AskReddit) installs Mod Dossier on their community.
+3. From then on, the three menu items appear on **that subreddit's own posts and comments** — visible only to that subreddit's mods.
+4. Mods investigate their own users, with stats scoped to their own subreddit's content.
+5. Mod notes are private to that subreddit's mod team and persist across mod shifts.
+
+Each install is fully isolated — its own notes, its own dossier posts, its own scoped data. The app doesn't centralize anything across communities.
+
 ## Why it matters for the hackathon
 
 The Mod Tools track asks for tools that **reduce moderator workload and burnout** and **scale moderation to mobile**. Mod Dossier:
