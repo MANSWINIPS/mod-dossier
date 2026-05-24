@@ -1,0 +1,100 @@
+# Mod Dossier
+
+**One-tap user history & moderation cockpit for Reddit moderators.**
+
+Mod Dossier is a Devvit app for the [Reddit Mod Tools & Migration Hackathon 2026](https://redditmodtools.devpost.com/). It turns the multi-minute task of vetting a user into a 2-second glance, directly inside the post or comment a moderator is already looking at.
+
+---
+
+## The problem
+
+When a moderator sees a borderline rude comment, before deciding to remove / warn / ban they need context:
+
+- Is this a brand-new throwaway account?
+- Have they had lots of removed content **in this subreddit** before?
+- Are they actually a long-time, trusted member having a bad day?
+- Did another mod already leave a private note about them?
+
+Today that means: tap username → scroll their global profile → mentally filter to this sub → open a separate ban form → lose the original context. Five-plus taps, dozens of times per day, per mod. Burnout-grade friction.
+
+## What Mod Dossier does
+
+One tap from a post or comment menu (mods-only) opens a **dossier post** showing, at a glance:
+
+- **Account snapshot** – age, post karma, comment karma, verified email
+- **In-subreddit activity** – posts, comments, posts removed, comments removed, removal rate %, approved count
+- **Recent removed content samples** – titles/snippets, with timestamps
+- **Risk badges** – `NEW ACCOUNT`, `LOW KARMA`, `MULTIPLE REMOVALS`, `HIGH REMOVAL RATE`, `VERIFIED EMAIL`, `TRUSTED MEMBER`
+- **Shared private mod notes** – durable, team-wide institutional memory keyed by `(subreddit, user)`
+- **Inline actions** – Ban (with reason + duration), Unban, Mute, Unmute
+
+## Three entry points
+
+| Where | Menu item | Behavior |
+|---|---|---|
+| Subreddit overflow menu | `Mod Dossier: open search` | Opens a dossier post with a username search box |
+| Any post's `⋮` menu | `Mod Dossier: dossier author` | Opens a dossier for that post's author |
+| Any comment's `⋮` menu | `Mod Dossier: dossier commenter` | Opens a dossier for that commenter |
+
+All entry points are gated to `forUserType: moderator` so regular subscribers never see them.
+
+## Why it matters for the hackathon
+
+The Mod Tools track asks for tools that **reduce moderator workload and burnout** and **scale moderation to mobile**. Mod Dossier:
+
+1. Collapses a 30-second, 5-tap investigation into a 2-second glance.
+2. Preserves team knowledge across mods via shared notes – the next mod sees what the last mod noted.
+3. Works on the Reddit mobile app, where most moderation actually happens now.
+4. Surfaces only **subreddit-scoped** signals (removal rate here, not globally) – what actually matters to the decision at hand.
+
+## Tech
+
+- **Devvit Web 0.12.24** (HTTP server + webview pattern)
+- **TypeScript** end-to-end (`src/shared/api.ts` is the typed contract)
+- **Redis** for shared mod notes (`notes:{sub}:{user}`) and post-to-target mapping (`dossier:target:{postId}`)
+- **Reddit Plugin** at `moderator` scope for user lookup, ban/mute, content history
+- **esbuild** for client + server bundling
+
+## Repository layout
+
+```
+mod-dossier/
+├─ devvit.json             # app config: menus, server, triggers, permissions
+├─ public/                 # webview assets (HTML/CSS, bundled client JS)
+│  ├─ game.html
+│  ├─ game.css
+│  └─ game.js              # built from src/client/game.ts
+├─ src/
+│  ├─ shared/api.ts        # typed API contract
+│  ├─ server/
+│  │  ├─ index.ts          # createServer + listen
+│  │  └─ server.ts         # all routes, redis, reddit, business logic
+│  └─ client/game.ts       # dossier UI logic
+└─ tools/build.ts          # esbuild config
+```
+
+## Permissions declared
+
+```jsonc
+"permissions": {
+  "redis": true,
+  "reddit": { "enable": true, "scope": "moderator" }
+}
+```
+
+## Local development
+
+```bash
+npm install
+npm run type-check   # tsc --noEmit
+npm run build        # esbuild client + server
+npm run dev <your_test_subreddit>   # devvit playtest
+```
+
+Then open `https://www.reddit.com/r/<your_test_subreddit>/?playtest=mod-dossier` and use the subreddit `⋮` menu → `Mod Dossier: open search`.
+
+> **Note:** The Devvit desktop browser simulator can intermittently show a "Connection was reset" overlay for webviews. The app works correctly in the real Reddit mobile app – this is a simulator-only quirk.
+
+## License
+
+BSD-3-Clause (see `LICENSE`).

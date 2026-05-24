@@ -1,0 +1,10 @@
+node_modules
+.DS_Store
+dist
+.env
+public/*.js
+public/*.js.map
+
+# Local-only submission prep (not for public repo)
+SUBMISSION.md
+logs-stream.txt

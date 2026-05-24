@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "mod-dossier",
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    }
+  },
+  "post": {
+    "dir": "public",
+    "entrypoints": {
+      "default": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.js"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Mod Dossier: open search",
+        "description": "Open a Mod Dossier search post for this community",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/dossier-search"
+      },
+      {
+        "label": "Mod Dossier: view author",
+        "description": "Open a user dossier for this post's author",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/dossier-from-post"
+      },
+      {
+        "label": "Mod Dossier: view author",
+        "description": "Open a user dossier for this comment's author",
+        "location": "comment",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/dossier-from-comment"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on-app-install"
+  },
+  "scripts": {
+    "dev": "node --experimental-strip-types ./tools/build.ts --watch",
+    "build": "node --experimental-strip-types ./tools/build.ts --minify"
+  }
+}
