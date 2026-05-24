@@ -2,7 +2,7 @@
 
 **One-tap user history & moderation cockpit for Reddit moderators.**
 
-Mod Dossier is a Devvit app for the [Reddit Mod Tools & Migration Hackathon 2026](https://redditmodtools.devpost.com/). It turns the multi-minute task of vetting a user into a 2-second glance, directly inside the post or comment a moderator is already looking at.
+Mod Dossier is a Devvit app for the [Reddit Mod Tools & Migration Hackathon 2026](https://mod-tools-migration.devpost.com/). It turns the multi-minute task of vetting a user into a 2-second glance, directly inside the post or comment a moderator is already looking at.
 
 ---
 
