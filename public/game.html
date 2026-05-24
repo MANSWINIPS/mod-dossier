@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" type="text/css" href="game.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>Mod Dossier</title>
+  </head>
+  <body class="app">
+    <div class="page" id="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">MD</span>
+          <span class="brand-name">Mod Dossier</span>
+        </div>
+        <div class="sub-context" id="sub-context"></div>
+      </header>
+
+      <!-- Search box (search mode only) -->
+      <section class="search-row" id="search-row" hidden>
+        <input
+          class="search-input"
+          id="search-input"
+          type="text"
+          placeholder="Enter a username (e.g. spez)"
+          autocomplete="off"
+        />
+        <button class="btn primary" id="search-btn">Look up</button>
+      </section>
+
+      <!-- Loading / empty / not-found states -->
+      <section class="state" id="state-loading">
+        <div class="spinner"></div>
+        <p>Loading dossier…</p>
+      </section>
+      <section class="state" id="state-empty" hidden>
+        <p>Search a user above to view their dossier.</p>
+      </section>
+      <section class="state" id="state-not-found" hidden>
+        <p>User not found.</p>
+      </section>
+      <section class="state error" id="state-error" hidden>
+        <p id="error-text">Something went wrong.</p>
+      </section>
+
+      <!-- Dossier content -->
+      <main class="dossier" id="dossier" hidden>
+        <!-- User header -->
+        <section class="card user-card">
+          <div class="user-head">
+            <h2 class="username" id="username"></h2>
+            <a class="profile-link" id="profile-link" target="_blank" rel="noopener">View profile ↗</a>
+          </div>
+          <div class="account-meta" id="account-meta"></div>
+          <div class="badges" id="badges"></div>
+        </section>
+
+        <!-- Sub stats -->
+        <section class="card">
+          <h3 class="section-title" id="stats-title">Activity in this community</h3>
+          <div class="stats-grid" id="stats-grid"></div>
+        </section>
+
+        <!-- Recent removed content -->
+        <section class="card">
+          <h3 class="section-title">Recent removed content</h3>
+          <ul class="removed-list" id="removed-list"></ul>
+        </section>
+
+        <!-- Mod notes -->
+        <section class="card" id="notes-card">
+          <h3 class="section-title">Private mod notes</h3>
+          <ul class="notes-list" id="notes-list"></ul>
+          <div class="note-form" id="note-form">
+            <textarea
+              class="note-input"
+              id="note-input"
+              maxlength="500"
+              placeholder="Add an internal note for your mod team (max 500 chars)…"
+            ></textarea>
+            <button class="btn primary" id="note-add-btn">Add note</button>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <section class="card" id="actions-card">
+          <h3 class="section-title">Moderator actions</h3>
+          <div class="actions-grid">
+            <div class="action-group">
+              <label class="action-label">Ban duration (days, blank = permanent)</label>
+              <input class="duration-input" id="ban-duration" type="number" min="1" max="999" placeholder="permanent" />
+              <input class="reason-input" id="ban-reason" type="text" maxlength="100" placeholder="Reason (shown to user)" />
+              <button class="btn danger" id="btn-ban">Ban</button>
+              <button class="btn" id="btn-unban">Unban</button>
+            </div>
+            <div class="action-group">
+              <label class="action-label">Mute (72h via Reddit)</label>
+              <button class="btn warn" id="btn-mute">Mute</button>
+              <button class="btn" id="btn-unmute">Unmute</button>
+            </div>
+          </div>
+          <div class="action-status" id="action-status"></div>
+        </section>
+      </main>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" hidden></div>
+    </div>
+
+    <script type="module" src="game.js" defer></script>
+  </body>
+</html>
+
