@@ -93,8 +93,6 @@ npm run dev <your_test_subreddit>   # devvit playtest
 
 Then open `https://www.reddit.com/r/<your_test_subreddit>/?playtest=mod-dossier` and use the subreddit `⋮` menu → `Mod Dossier: open search`.
 
-> **Note:** The Devvit desktop browser simulator can intermittently show a "Connection was reset" overlay for webviews. The app works correctly in the real Reddit mobile app – this is a simulator-only quirk.
-
 ## License
 
 BSD-3-Clause (see `LICENSE`).
