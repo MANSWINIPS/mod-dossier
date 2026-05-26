@@ -6,25 +6,34 @@ Mod Dossier is a Devvit app for the [Reddit Mod Tools & Migration Hackathon 2026
 
 ---
 
-## Install in 30 seconds (for judges)
+## How judges install Mod Dossier
 
-You do **not** need to clone this repo to try Mod Dossier. The app is uploaded to the Devvit developer portal.
+Mod Dossier is published to the **Devvit App Directory** as `mod-dossier`. Once the app clears Reddit's review queue, any Reddit user can install it on a subreddit they moderate.
 
-1. Go to **https://developers.reddit.com/apps/mod-dossier**.
-2. Click the green **Install** button (top right).
-3. Pick **any subreddit you moderate** from the dropdown and confirm. (If you don't moderate one already, create a private test sub in 10 seconds at https://www.reddit.com/subreddits/create.)
-4. Open that subreddit on Reddit (web or mobile app).
-5. Open any post or comment → tap the `⋮` menu → tap **`Mod Dossier: dossier author`** (or **dossier commenter** / **open search**).
+### Install via the developer portal
 
-That's it. The dossier opens as a custom post with the user's account snapshot, in-sub stats, risk badges, recent removed-content samples, shared mod notes, and inline ban/mute controls — all scoped to your subreddit.
+1. While logged into Reddit, open **https://developers.reddit.com/apps/mod-dossier**.
+2. On the app page, use the **Install** action and pick a subreddit you moderate from the dropdown.
+3. Confirm the install.
 
-The alternative for judges who prefer the CLI:
+If you don't moderate a subreddit yet, create a private test sub in 10 seconds at https://www.reddit.com/subreddits/create, then install onto that.
+
+### Install via the Devvit CLI
+
+From any machine with Node.js 22+:
 
 ```bash
+npx devvit login            # opens a browser, log in with your Reddit account
 npx devvit install mod-dossier r/<your_subreddit>
 ```
 
-A live demo install also lives at **r/ModDossierTest_NI** for browsing existing dossier posts.
+> **Note for early judging windows:** if the app is still in Reddit's review queue when you click the link, the page may show "not allowed" or "under review." In that case the live demo install on **r/ModDossierTest_NI** lets you browse existing dossier posts immediately, and the install link will start working as soon as review clears (typically within hours).
+
+### Then exercise it
+
+1. Open your installed subreddit on Reddit (web or mobile app).
+2. Open any post or comment → tap the `⋮` menu → tap **`Mod Dossier: dossier author`** (or **dossier commenter** / **open search**).
+3. A dossier custom post opens with the user's account snapshot, in-sub stats, risk badges, recent removed content, shared mod notes, and inline ban/mute controls — all scoped to your subreddit.
 
 ---
 
