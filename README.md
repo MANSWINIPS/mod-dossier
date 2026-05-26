@@ -6,6 +6,28 @@ Mod Dossier is a Devvit app for the [Reddit Mod Tools & Migration Hackathon 2026
 
 ---
 
+## Install in 30 seconds (for judges)
+
+You do **not** need to clone this repo to try Mod Dossier. The app is uploaded to the Devvit developer portal.
+
+1. Go to **https://developers.reddit.com/apps/mod-dossier**.
+2. Click the green **Install** button (top right).
+3. Pick **any subreddit you moderate** from the dropdown and confirm. (If you don't moderate one already, create a private test sub in 10 seconds at https://www.reddit.com/subreddits/create.)
+4. Open that subreddit on Reddit (web or mobile app).
+5. Open any post or comment → tap the `⋮` menu → tap **`Mod Dossier: dossier author`** (or **dossier commenter** / **open search**).
+
+That's it. The dossier opens as a custom post with the user's account snapshot, in-sub stats, risk badges, recent removed-content samples, shared mod notes, and inline ban/mute controls — all scoped to your subreddit.
+
+The alternative for judges who prefer the CLI:
+
+```bash
+npx devvit install mod-dossier r/<your_subreddit>
+```
+
+A live demo install also lives at **r/ModDossierTest_NI** for browsing existing dossier posts.
+
+---
+
 ## The problem
 
 When a moderator sees a borderline rude comment, before deciding to remove / warn / ban they need context:
